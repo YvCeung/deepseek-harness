@@ -30,7 +30,7 @@ The [Computer Use bundle](../cua-bundle/README.md) enables **Computer use animat
 - Turn off **Show operation animations** (`ui-cua.blockAnimations: true`) to keep the border and pointer in static mode. The same mode applies whenever macOS **Reduce Motion** is on or Windows client-area animations are off. Turning the plugin preference back on respects the system setting.
 - Disable the **Computer use animations** component in the plugin details to remove both overlays and hide the preference.
 
-Desktop builds the animator during packaging. In a source checkout, `pnpm run build` warns and skips the animator if the Swift toolchain on macOS or the .NET SDK on Windows is missing. With the toolchain installed, run `pnpm --dir packages/experimental/cua-animations run build:native` from the repository root or `pnpm run build:native` inside the installed package.
+Desktop builds the animator during packaging. In a source checkout, `pnpm run build` warns and skips the animator if full Xcode with the macOS SDK or the Windows .NET SDK is missing; macOS Command Line Tools alone cannot build it. With the toolchain installed, run `pnpm --dir packages/experimental/cua-animations run build:native` from the repository root or `pnpm run build:native` inside the installed package.
 
 ### What appears
 

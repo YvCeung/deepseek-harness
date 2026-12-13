@@ -30,7 +30,7 @@ kind: "package-reference"
 - 关闭**显示操作动画**（`ui-cua.blockAnimations: true`）可保留静态边框和指针。macOS 开启**减弱动态效果**或 Windows 关闭客户区动画时，也使用静态模式。即使重新打开插件开关，系统设置仍然生效。
 - 在插件详情中关闭**自动电脑操作动画**组件，可移除两种覆盖层并隐藏该开关。
 
-Desktop 在打包时构建 animator。在源码检出中，如果 macOS 缺少 Swift 工具链或 Windows 缺少 .NET SDK，`pnpm run build` 会警告并跳过 animator。安装工具链后，可在仓库根目录运行 `pnpm --dir packages/experimental/cua-animations run build:native`，或在已安装的包目录中运行 `pnpm run build:native`。
+Desktop 在打包时构建 animator。在源码检出中，如果 macOS 缺少带 macOS SDK 的完整 Xcode，或 Windows 缺少 .NET SDK，`pnpm run build` 会警告并跳过 animator；只有 macOS Command Line Tools 无法构建它。安装工具链后，可在仓库根目录运行 `pnpm --dir packages/experimental/cua-animations run build:native`，或在已安装的包目录中运行 `pnpm run build:native`。
 
 ### 显示的内容
 
