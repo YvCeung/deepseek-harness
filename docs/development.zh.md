@@ -12,7 +12,7 @@
 
 - Node.js 要求 24.22.3 或更高的 24.x 版本，或 26.13.1 或更高版本。CI 覆盖 24.22.3、最新的 24 和 26；见 [Node 引擎下限 Agent Note](../.agents/notes/implemented/process/2026-10-15-node-24-runtime-floor.zh.md)。
 - 启用 Node.js TypeScript 类型剥离。仓库构建脚本用 tsdown 的 native 配置加载器加载 `tsdown.config.ts`，并把[编译器入口](#typescript-project-layout)作为 TypeScript 文件启动，因此当 `NODE_OPTIONS` 含 `--no-experimental-strip-types` 或 Node.js 构建缺少 TypeScript 支持时会失败；`pnpm run build` 会先检查这一条件并指出原因。
-- 启用了 Corepack 的 pnpm。仓库在 `package.json` 中固定使用 `pnpm@11.28.5`；如果 `pnpm --version` 无法通过 Corepack 解析，请先运行 `corepack enable`。
+- 启用了 Corepack 的 pnpm。仓库在 `package.json` 中固定使用 `pnpm@11.28.5`。Node.js 26 不再附带 Corepack；请先单独安装 Corepack，再启用 pnpm，或使用下方的 Linux 搭建脚本。
 - Git 2.26 或更高版本；钩子设置会启用 Git 的 worktree 专属配置扩展。
 - 可选：一个 DeepSeek API key，用于 Web、headless 和 ACP（Agent Client Protocol）自动化 agent（智能体）演示以及真实 API 的 e2e 测试。
 
@@ -25,6 +25,13 @@
 在每种环境中分别安装依赖，因为不同操作系统使用的原生二进制和链接可能不同。测试结果适用于执行测试的环境；Windows 特有行为仍需在原生 Windows 上验证。
 
 ### 首次搭建
+
+在内核版本至少为 5.14、glibc 版本至少为 2.34 的 Linux x86_64 或 aarch64 机器上，仓库的搭建脚本通过 `apt-get` 或 `dnf` 安装缺失的构建工具，在 `~/.local/dsh-build` 下安装 Node.js 和 Corepack，然后使用仓库指定的 pnpm 安装依赖并完成完整构建。只有缺少系统工具时才需要 `sudo`；脚本会对照发行版 SHA-256 清单校验 Node.js 压缩包。在检出目录运行脚本，并在之后的新终端加载其环境文件：
+
+```sh
+bash scripts/setup-linux-build-env.sh
+source "$HOME/.local/dsh-build/env.sh"
+```
 
 pnpm 使用严格的符号链接布局，让未声明的依赖直接失败，而不是依赖提升。依赖的构建脚本必须明确列入 `pnpm-workspace.yaml` 的允许列表。
 

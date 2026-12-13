@@ -10,7 +10,7 @@ The setup tutorial takes a new contributor from prerequisites to a checked check
 
 - Node.js 24.22.3 or a newer 24.x release, or Node.js 26.13.1 or newer. CI covers 24.22.3, the latest 24, and 26; see the [Node engine floor Agent Note](../.agents/notes/implemented/process/2026-10-15-node-24-runtime-floor.md).
 - Node.js TypeScript type stripping enabled. The repository build scripts load `tsdown.config.ts` with tsdown's native config loader and start the [compiler entry](#typescript-project-layout) as a TypeScript file, so they fail when `--no-experimental-strip-types` is in `NODE_OPTIONS` or the Node.js build lacks TypeScript support; `pnpm run build` checks this first and names the cause.
-- Corepack-enabled pnpm. The repo pins `pnpm@11.28.5` in `package.json`; run `corepack enable` if `pnpm --version` does not resolve through Corepack.
+- Corepack-enabled pnpm. The repo pins `pnpm@11.28.5` in `package.json`. Node.js 26 does not bundle Corepack; install it separately before enabling pnpm, or use the Linux setup script below.
 - Git 2.26 or newer; hook setup enables Git's worktree-specific configuration extension.
 - Optional: a DeepSeek API key for the Web, headless, and ACP automation demos and real-API e2e tests.
 
@@ -23,6 +23,13 @@ Keep the checkout, installed dependencies, and toolchain in the same operating s
 Install dependencies separately in each environment because native binaries and links can differ between operating systems. Test results apply to the environment where the tests ran; Windows-specific behavior still needs native Windows validation.
 
 ### First-time setup
+
+On glibc Linux x86_64 or aarch64 with kernel 5.14+ and glibc 2.34+, the repository's setup script installs missing build tools through `apt-get` or `dnf`, installs Node.js and Corepack under `~/.local/dsh-build`, then runs the pinned pnpm install and full build. It needs `sudo` only when system tools are missing; the Node.js archive is checked against the release SHA-256 list. Run it from the checkout, and source its environment file in later shells:
+
+```sh
+bash scripts/setup-linux-build-env.sh
+source "$HOME/.local/dsh-build/env.sh"
+```
 
 pnpm uses its strict symlinked linker so undeclared dependencies fail instead of relying on hoisting. Keep dependency build scripts explicitly allowlisted in `pnpm-workspace.yaml`.
 
