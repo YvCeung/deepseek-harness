@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Connexion par mot de passe",
+    "description": "Exiger un compte et un mot de passe avant que le navigateur n'atteigne le Host."
+  }
+}

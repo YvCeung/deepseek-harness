@@ -1,0 +1,52 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/host/authentication-password/README.md
+/:
+  en: 079bdcd1a063d4c2
+  zh: d205e3f1f9119107
+/deepseek-ai-dsh-host-authentication-password:
+  en: ceeeaa36be3e8bdb
+  zh: 309f35661588180c
+/deepseek-ai-dsh-host-authentication-password/summary:
+  en: eb06ede6525857e6
+  zh: cf4ae7fc163a9a3b
+/deepseek-ai-dsh-host-authentication-password/table-of-contents:
+  en: b0fbdf9e7e48d8ba
+  zh: d1811b01563d7bac
+/deepseek-ai-dsh-host-authentication-password/use-this-package:
+  en: 4667fbf685d97c51
+  zh: 9ea57d2424bdc938
+/deepseek-ai-dsh-host-authentication-password/use-this-package/routes-and-redirects:
+  en: df4b24ff151ccf70
+  zh: f552c45a6687b211
+/deepseek-ai-dsh-host-authentication-password/configuration:
+  en: d9b808f175f84c17
+  zh: d2fbf632caefb617
+/deepseek-ai-dsh-host-authentication-password/configuration/failure-window:
+  en: 95e78d14409c2765
+  zh: 2e4abe696a4d8fa5
+/deepseek-ai-dsh-host-authentication-password/accounts:
+  en: 5a4f5e40a42126aa
+  zh: e5fc6db5be0bf074
+/deepseek-ai-dsh-host-authentication-password/accounts/administrator-accounts:
+  en: c4c118c99ece4a5c
+  zh: d788792fa9ec2967
+/deepseek-ai-dsh-host-authentication-password/understand-the-implementation:
+  en: e62fc87e8b421295
+  zh: 855d3f42dc91d6f3
+/deepseek-ai-dsh-host-authentication-password/further-exploration:
+  en: 0d0cc8df707c7781
+  zh: 5a8ef123d52843b1
+/deepseek-ai-dsh-host-authentication-password/model-experience:
+  en: 20f63932ce0b4b0b
+  zh: 522e2212ac123960
+/deepseek-ai-dsh-host-authentication-password/model-experience/kv-cache-effect:
+  en: 60835eca1cee4e0e
+  zh: cf047ba1029226bd
+/deepseek-ai-dsh-host-authentication-password/known-limitations-and-deferred-work:
+  en: c52827095ad80c9b
+  zh: f2fae4c9ebce1ad3
+/deepseek-ai-dsh-host-authentication-password/known-limitations-and-deferred-work/dev-note:
+  en: 0a1253c6f7b5e8b9
+  zh: 9f56528562c7c914

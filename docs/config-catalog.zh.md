@@ -2514,6 +2514,55 @@ export interface Config {
 ```
 <!-- END GENERATED config-catalog:@deepseek-ai/dsh-host-authentication-desktop -->
 
+<!-- BEGIN GENERATED config-catalog:@deepseek-ai/dsh-host-authentication-password -->
+<a id="deepseek-aidsh-host-authentication-password"></a>
+
+## `@deepseek-ai/dsh-host-authentication-password`
+
+- `inject`: `connection` · `connection.authentication` · `credentials`
+- `source`: [`packages/host/authentication-password/src/index.ts:54`](../packages/host/authentication-password/src/index.ts)
+
+```ts config-catalog
+/** Login gate configuration. */
+export interface Config {
+  /** Account medium: `memory` keeps accounts in the process, `sqlite` in a database file. */
+  backend?: 'memory' | 'sqlite'
+  /** SQLite database path, or `:memory:`; defaults to `<harness home>/auth.sqlite`. */
+  path?: string
+  /** Accounts declared here; each one is applied at activation according to `sync`. */
+  users?: AccountSeed[]
+  /**
+   * How `users` meets a stored account: `create` adds missing accounts and leaves
+   * existing ones untouched, `update` also replaces their password hash.
+   */
+  sync?: 'create' | 'update'
+  /** Absolute browser session lifetime in days; default 7. */
+  cookieMaxAgeDays?: number
+  /** Absolute path of the login page; default `/login`. */
+  loginPath?: string
+  /** Administrator-only account page; defaults to `/admin/users`. */
+  adminPath?: string
+  /** Maximum accounts on one administration page; default 50. */
+  adminPageSize?: number
+}
+
+/** One account the configuration declares at activation. */
+export interface AccountSeed {
+  /** Login name; the store creates the account once and never renames it. */
+  username: string
+  /** Plaintext password, hashed before it reaches any store. */
+  password?: string
+  /** Pre-computed `scrypt` record, for configuration that must not hold the plaintext. */
+  passwordHash?: string
+  /** Account administration permission; omitted roles are ordinary users. */
+  role?: AccountRole
+}
+
+/** Account-management permission; both roles retain the shared Host's ordinary capabilities. */
+export type AccountRole = 'admin' | 'user'
+```
+<!-- END GENERATED config-catalog:@deepseek-ai/dsh-host-authentication-password -->
+
 <!-- BEGIN GENERATED config-catalog:@deepseek-ai/dsh-host-authentication-token -->
 <a id="deepseek-aidsh-host-authentication-token"></a>
 

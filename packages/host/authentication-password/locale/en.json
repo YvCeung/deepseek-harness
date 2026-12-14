@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Password sign-in",
+    "description": "Require an account and password before a browser reaches the Host."
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Entrada com palavra-passe",
+    "description": "Exigir uma conta e uma palavra-passe antes de o navegador aceder ao Host."
+  }
+}

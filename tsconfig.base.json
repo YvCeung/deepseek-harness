@@ -328,6 +328,8 @@
       "@deepseek-ai/dsh-host-frontend-static": ["./packages/host/frontend-static/src"],
       "@deepseek-ai/dsh-host-authentication-desktop": ["./packages/host/authentication-desktop/src/index.ts"],
       "@deepseek-ai/dsh-host-authentication-desktop/src/*": ["./packages/host/authentication-desktop/src/*"],
+      "@deepseek-ai/dsh-host-authentication-password": ["./packages/host/authentication-password/src/index.ts"],
+      "@deepseek-ai/dsh-host-authentication-password/src/*": ["./packages/host/authentication-password/src/*"],
       "@deepseek-ai/dsh-host-authentication-token": ["./packages/host/authentication-token/src/index.ts"],
       "@deepseek-ai/dsh-host-authentication-token/src/*": ["./packages/host/authentication-token/src/*"],
       "@deepseek-ai/dsh-plugin-manager": ["./packages/boot/plugin-manager/src"],
